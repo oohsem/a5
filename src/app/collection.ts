@@ -1,0 +1,76 @@
+import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Journal, styles, validTasting } from './journal';
+import { TastingCard } from './tasting-card';
+
+@Component({
+  imports: [FormsModule, RouterLink, TastingCard],
+  templateUrl: './collection.html',
+})
+export class Collection {
+  readonly journal = inject(Journal);
+  readonly ranked = inject(ActivatedRoute).snapshot.data['ranked'] === true;
+  readonly heading = viewChild.required<ElementRef<HTMLHeadingElement>>('heading');
+  readonly styles = styles;
+  readonly query = signal('');
+  readonly selectedStyle = signal('');
+  readonly sort = signal(this.ranked ? 'rating' : 'recent');
+  readonly message = signal('');
+  readonly busy = signal(false);
+  readonly average = computed(() => {
+    const entries = this.journal.entries();
+    return entries.length ? (entries.reduce((total, entry) => total + entry.rating, 0) / entries.length).toFixed(1) : '—';
+  });
+  readonly styleCount = computed(() => new Set(this.journal.entries().map(entry => entry.style)).size);
+  readonly results = computed(() => {
+    const query = this.query().trim().toLowerCase();
+    return this.journal.entries().filter(entry =>
+      (!this.selectedStyle() || entry.style === this.selectedStyle())
+      && [entry.name, entry.brewery, entry.style, entry.notes].some(text => text.toLowerCase().includes(query)),
+    ).sort((a, b) =>
+      (this.sort() === 'rating' ? b.rating - a.rating : 0)
+      || b.date.localeCompare(a.date) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id),
+    );
+  });
+
+  ngAfterViewInit() {
+    this.heading().nativeElement.focus({ preventScroll: true });
+  }
+
+  exportJournal() {
+    const backup = { version: 1, tastings: this.journal.entries() };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'tap-notes-backup.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    this.message.set('Backup downloaded.');
+  }
+
+  async importJournal(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    this.busy.set(true);
+    try {
+      if (file.size > 5_000_000) throw new Error('Oversized backup');
+      const data = JSON.parse(await file.text());
+      if (data?.version !== 1 || !Array.isArray(data.tastings) || !data.tastings.every(validTasting)) {
+        throw new Error('Invalid backup');
+      }
+      try {
+        await this.journal.merge(data.tastings);
+        this.message.set('Backup imported. Existing entries were kept.');
+      } catch {
+        this.message.set('The backup could not be saved. Check your browser storage and try again.');
+      }
+    } catch {
+      this.message.set('Choose a valid Tap Notes JSON backup under 5 MB.');
+    } finally {
+      this.busy.set(false);
+    }
+  }
+}

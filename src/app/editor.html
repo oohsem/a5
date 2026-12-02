@@ -1,0 +1,56 @@
+<section class="page-title editor-width">
+  <p class="eyebrow">Tasting journal</p>
+  <h1 #heading tabindex="-1">{{ id ? 'Edit tasting' : 'Log a tasting' }}</h1>
+</section>
+<section class="editor-width">
+  @if (journal.error()) {
+    <p role="alert">{{ journal.error() }}</p>
+  } @else if (!journal.ready()) {
+    <p role="status">Opening your journal…</p>
+  } @else if (id && !existing()) {
+    <p>This tasting could not be found.</p>
+    <a routerLink="/">Back to journal</a>
+  } @else {
+    <form class="editor" #form="ngForm" (ngSubmit)="save(form)">
+      <div class="form-grid">
+        <label>Beer name <input name="name" required maxlength="80" [ngModel]="existing()?.name ?? ''" placeholder="e.g. Golden Hour"></label>
+        <label>Brewery <input name="brewery" required maxlength="80" [ngModel]="existing()?.brewery ?? ''" placeholder="e.g. Switchyard Brewing"></label>
+        <label>Style <select name="style" required [ngModel]="existing()?.style ?? ''">
+          <option value="">Choose a style</option>
+          @for (style of styles; track style) { <option [value]="style">{{ style }}</option> }
+        </select></label>
+        <label>Tasting date <input name="date" type="date" required [max]="today" [ngModel]="existing()?.date ?? today"></label>
+      </div>
+      <fieldset>
+        <legend>Rating out of 5</legend>
+        <p id="rating-help">Choose a score in half-point steps. Use arrow keys to change the selected rating.</p>
+        <div class="rating-options">
+          @for (rating of ratings; track rating) {
+            <label>
+              <input type="radio" name="rating" required [ngModel]="existing()?.rating ?? null" [value]="rating" aria-describedby="rating-help">
+              <span>{{ rating }}</span>
+            </label>
+          }
+        </div>
+      </fieldset>
+      <label>Tasting notes <small>Optional · 500 characters</small>
+        <textarea name="notes" maxlength="500" rows="4" [ngModel]="existing()?.notes ?? ''" placeholder="What did you notice about the aroma, taste, or finish?"></textarea>
+      </label>
+      @if (error()) { <p class="form-error" role="alert">{{ error() }}</p> }
+      <div class="form-actions">
+        <button class="primary" type="submit" [disabled]="busy()">Save tasting</button>
+        <a class="button" routerLink="/">Cancel</a>
+        @if (id) {
+          <button #deleteButton class="danger" type="button" [disabled]="busy()" (click)="confirmDelete(true)">Delete tasting</button>
+        }
+      </div>
+      @if (confirming()) {
+        <div class="delete-confirm" role="group" aria-labelledby="delete-question">
+          <p id="delete-question">Delete this tasting from your journal?</p>
+          <button #cancelDelete type="button" [disabled]="busy()" (click)="confirmDelete(false)">Keep tasting</button>
+          <button class="danger" type="button" [disabled]="busy()" (click)="remove()">Confirm delete</button>
+        </div>
+      }
+    </form>
+  }
+</section>

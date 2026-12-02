@@ -1,0 +1,76 @@
+import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
+import { FormsModule, NgForm } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Journal, Tasting, styles, validTasting } from './journal';
+
+@Component({
+  imports: [FormsModule, RouterLink],
+  templateUrl: './editor.html',
+})
+export class Editor {
+  readonly journal = inject(Journal);
+  private readonly router = inject(Router);
+  readonly id = inject(ActivatedRoute).snapshot.paramMap.get('id');
+  readonly styles = styles;
+  readonly ratings = Array.from({ length: 10 }, (_, index) => (index + 1) / 2);
+  readonly existing = computed(() => this.journal.entries().find(entry => entry.id === this.id));
+  readonly heading = viewChild.required<ElementRef<HTMLHeadingElement>>('heading');
+  readonly busy = signal(false);
+  readonly error = signal('');
+  readonly confirming = signal(false);
+  readonly cancelDelete = viewChild<ElementRef<HTMLButtonElement>>('cancelDelete');
+  readonly deleteButton = viewChild<ElementRef<HTMLButtonElement>>('deleteButton');
+  readonly today = new Date(Date.now() - new Date().getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
+
+  ngAfterViewInit() {
+    this.heading().nativeElement.focus({ preventScroll: true });
+  }
+
+  confirmDelete(confirming: boolean) {
+    this.confirming.set(confirming);
+    requestAnimationFrame(() => (confirming ? this.cancelDelete() : this.deleteButton())?.nativeElement.focus());
+  }
+
+  async save(form: NgForm) {
+    if (this.busy()) return;
+    const validationMessage = 'Enter a beer name, brewery, style, rating, and a valid tasting date no later than today.';
+    if (form.invalid) {
+      this.error.set(validationMessage);
+      return;
+    }
+    const entry: Tasting = {
+      id: this.id ?? crypto.randomUUID(),
+      name: form.value.name.trim(),
+      brewery: form.value.brewery.trim(),
+      style: form.value.style,
+      rating: form.value.rating,
+      date: form.value.date,
+      notes: form.value.notes.trim(),
+      sample: this.existing()?.sample ?? false,
+    };
+    if (!validTasting(entry) || entry.date > this.today) {
+      this.error.set(validationMessage);
+      return;
+    }
+    await this.finish(() => this.journal.save(entry));
+  }
+
+  async remove() {
+    if (!this.id || this.busy()) return;
+    const id = this.id;
+    await this.finish(() => this.journal.remove(id));
+  }
+
+  private async finish(action: () => Promise<void>) {
+    this.busy.set(true);
+    this.error.set('');
+    try {
+      await action();
+      await this.router.navigateByUrl('/');
+    } catch {
+      this.error.set('The change could not be saved. Check your browser storage and try again.');
+    } finally {
+      this.busy.set(false);
+    }
+  }
+}

@@ -481,3 +481,6 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# Angular CLI cache
+/.angular/
