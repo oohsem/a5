@@ -7,6 +7,7 @@ export const styles = ['Lager', 'Pilsner', 'IPA', 'Pale Ale', 'Stout', 'Porter',
 export interface Tasting {
   id: string;
   name: string;
+  // Keep this storage key so old journal entries and backups still work.
   brewery: string;
   style: typeof styles[number];
   rating: number;

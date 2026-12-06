@@ -13,7 +13,7 @@ import { Tasting } from './journal';
         <span class="score"><span aria-hidden="true">★</span> {{ tasting().rating.toFixed(1) }}<span class="sr-only"> out of 5</span></span>
       </div>
       <h3><a [routerLink]="['/edit', tasting().id]">{{ tasting().name }}</a></h3>
-      <p class="brewery">{{ tasting().brewery }}</p>
+      <p class="tasting-place">{{ tasting().brewery }}</p>
       @if (tasting().photo; as photo) {
         <img class="tasting-photo" [src]="photo" [alt]="'Photo of ' + tasting().name" loading="lazy" decoding="async">
       }

@@ -45,7 +45,7 @@
     <p role="status">Opening your journal…</p>
   } @else {
     <div class="filters">
-      <label>Search <input type="search" placeholder="Beer, brewery, or tasting note" [ngModel]="query()" (ngModelChange)="query.set($event)"></label>
+      <label>Search <input type="search" placeholder="Beer, place, or tasting note" [ngModel]="query()" (ngModelChange)="query.set($event)"></label>
       <label>Style <select [ngModel]="selectedStyle()" (ngModelChange)="selectedStyle.set($event)">
         <option value="">All styles</option>
         @for (style of styles; track style) { <option [value]="style">{{ style }}</option> }

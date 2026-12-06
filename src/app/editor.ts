@@ -73,7 +73,7 @@ export class Editor {
       this.error.set('Enter a rating from 0 to 5 with up to one decimal place, such as 4.2.');
       return;
     }
-    const validationMessage = 'Enter a beer name, brewery, style, and a valid tasting date no later than today.';
+    const validationMessage = 'Enter a beer name, place, style, and a valid tasting date no later than today.';
     if (form.invalid) {
       this.error.set(validationMessage);
       return;
@@ -82,7 +82,7 @@ export class Editor {
     const entry: Tasting = {
       id: this.id ?? crypto.randomUUID(),
       name: form.value.name.trim(),
-      brewery: form.value.brewery.trim(),
+      brewery: form.value.place.trim(),
       style: form.value.style,
       rating,
       date: form.value.date,

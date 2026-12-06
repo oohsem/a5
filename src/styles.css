@@ -123,8 +123,8 @@ textarea { resize: vertical; }
 .score { color: var(--amber); font-weight: 800; white-space: nowrap; }
 .tasting-card h3 a { text-decoration-color: transparent; text-underline-offset: 4px; }
 .tasting-card h3 a:hover { text-decoration-color: currentColor; }
-.brewery, .tasting-card footer { color: var(--muted); font-size: .86rem; }
-.brewery { margin-top: 5px; }
+.tasting-place, .tasting-card footer { color: var(--muted); font-size: .86rem; }
+.tasting-place { margin-top: 5px; }
 .note { margin: 12px 0 3px; white-space: pre-wrap; }
 .tasting-card footer { margin-top: auto; padding-top: 14px; }
 /* Give each ranked tasting its own row with space for its rank. */

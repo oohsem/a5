@@ -15,7 +15,7 @@
     <form class="editor" #form="ngForm" (ngSubmit)="save(form)">
       <div class="form-grid">
         <label>Beer name <input name="name" required maxlength="80" [ngModel]="existing()?.name ?? ''" placeholder="e.g. Golden Hour"></label>
-        <label>Brewery <input name="brewery" required maxlength="80" [ngModel]="existing()?.brewery ?? ''" placeholder="e.g. Switchyard Brewing"></label>
+        <label>Place <input name="place" required maxlength="80" [ngModel]="existing()?.brewery ?? ''" placeholder="e.g. The Corner Pub"></label>
         <label>Style <select name="style" required [ngModel]="existing()?.style ?? ''">
           <option value="">Choose a style</option>
           @for (style of styles; track style) { <option [value]="style">{{ style }}</option> }
