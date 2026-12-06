@@ -12,7 +12,6 @@
   --muted: #675546;
   --line: #dfd1bf;
   --amber: #a54820;
-  --gold: #efae59;
   --display: 'Bricolage Grotesque', Georgia, serif;
   font: 16px/1.55 system-ui, sans-serif;
   color: var(--ink);
@@ -39,19 +38,62 @@ nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 34px); }
 nav a { font-size: .91rem; font-weight: 650; text-decoration: none; }
 nav a.active { color: var(--amber); text-decoration: underline; text-underline-offset: 6px; }
 main { min-height: 72vh; padding-block: 28px 64px; }
-.hero { border-radius: 24px; overflow: hidden; background: linear-gradient(90deg, #281a13 4%, #281a13 27%, #281a13c7 47%, #281a1317 100%), url('/tasting-flight.webp') center 55% / cover, #281a13; color: #fff7e8; min-height: 360px; display: flex; align-items: center; }
-.hero-copy { padding: clamp(26px, 6vw, 66px); }
+.hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(240px, 38%);
+  align-items: center;
+  gap: 24px;
+  padding: clamp(26px, 5vw, 58px);
+  overflow: hidden;
+  border: 1px solid #e4cba8;
+  border-radius: 24px;
+  background: #f6e4c9;
+}
+.hero-art {
+  position: relative;
+  width: min(100%, 284px);
+  aspect-ratio: 1.18;
+  justify-self: center;
+}
+.journal-cover {
+  position: absolute;
+  inset: 3% 27% 9% 14%;
+  display: grid;
+  align-content: center;
+  gap: 13px;
+  padding: 25px 24px 25px 34px;
+  border: 1px solid #bba483;
+  border-left: 11px solid #943f28;
+  border-radius: 6px 13px 13px 6px;
+  background: #fff9eb;
+  box-shadow: 5px 7px 0 #d7b88e;
+  transform: rotate(-12deg);
+}
+.journal-cover span { height: 1px; background: #c5ac87; }
+.journal-cover span:last-child { width: 64%; }
+.coaster {
+  position: absolute;
+  right: 5%;
+  bottom: 3%;
+  width: 44%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 7px double #f4d998;
+  border-radius: 50%;
+  background: #a54820;
+  color: #fff5d8;
+  font: 800 clamp(1.7rem, 4vw, 3rem) var(--display);
+  box-shadow: 4px 6px 0 #cfb18a;
+  transform: rotate(12deg);
+}
 .eyebrow { font-size: .75rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; color: var(--amber); margin-bottom: 12px; }
-.hero .eyebrow, .hero em { color: #ffc77e; }
-.hero em { font-style: normal; }
-.hero-copy > p:not(.eyebrow) { margin: 17px 0 23px; max-width: 33ch; color: #f4e5d5; }
+.hero em { color: var(--amber); font-style: normal; }
+.hero-copy > p:not(.eyebrow) { margin: 17px 0 23px; max-width: 33ch; color: var(--muted); }
 button, .button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 10px; padding: 8px 15px; background: var(--card); color: var(--ink); text-decoration: none; font-weight: 700; }
 button:hover, .button:hover { border-color: var(--amber); }
 .primary { background: var(--amber); color: #fff9ef; border-color: transparent; }
 .primary:hover { background: #873615; color: #fff9ef; }
-.hero .primary { background: var(--gold); color: #291a12; }
-.hero .primary:hover { background: #ffc77e; }
-.hero :focus-visible { outline-color: #fff1bc; }
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 18px 0 39px; gap: 12px; }
 .stats div { padding: 15px 19px; border-radius: 15px; border: 1px solid var(--line); background: var(--card); }
 .stats dt { color: var(--muted); font-size: .86rem; font-weight: 650; }
@@ -91,16 +133,9 @@ textarea { resize: vertical; }
 .editor-width { max-width: 740px; margin-inline: auto; }
 .editor { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: clamp(18px, 4vw, 32px); }
 .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
-fieldset { border: 0; padding: 0; margin: 22px 0; }
-legend { padding: 0; font-weight: 750; }
-#rating-help, small { color: var(--muted); font-weight: 500; }
-#rating-help { font-size: .87rem; margin: 3px 0 10px; }
-.rating-options { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; }
-.rating-options label { position: relative; cursor: pointer; }
-.rating-options input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.rating-options span { display: grid; place-items: center; min-height: 44px; border: 1px solid #b5a28e; border-radius: 8px; }
-.rating-options input:checked + span { background: var(--amber); color: white; border-color: var(--amber); }
-.rating-options input:focus-visible + span { outline: 3px solid #246363; outline-offset: 2px; }
+.rating-field { margin-block: 22px; }
+.rating-field input { max-width: 180px; }
+small { color: var(--muted); font-weight: 500; }
 .form-actions, .delete-confirm { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
 .delete-confirm p { flex-basis: 100%; }
 .danger, .form-error { color: #8c291c; }
@@ -111,14 +146,17 @@ legend { padding: 0; font-weight: 750; }
 @media (max-width: 760px) {
   .shell { width: calc(100% - 34px); }
   .cards:not(.ranked) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero { background-position: 60% center; }
-  .rating-options { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .hero { grid-template-columns: 1fr minmax(170px, 31%); }
+  .hero h1 { font-size: clamp(2.7rem, 6vw, 5.2rem); }
 }
 @media (max-width: 500px) {
   .header-row { flex-wrap: wrap; gap: 9px; padding-block: 12px; }
   nav { width: 100%; justify-content: space-between; }
   main { padding-top: 17px; }
-  .hero { min-height: 310px; background-image: linear-gradient(90deg,#281a13f5,#281a13b0 62%,#281a1355),url('/tasting-flight.webp'); }
+  .hero { grid-template-columns: 1fr; gap: 14px; }
+  .hero-art { width: 134px; justify-self: end; margin-top: -7px; }
+  .journal-cover { padding: 12px 10px; gap: 7px; border-left-width: 7px; }
+  .coaster { border-width: 4px; }
   .stats { gap: 6px; margin-bottom: 29px; }
   .stats div { padding: 10px 8px; }
   .stats dt { font-size: .72rem; }
