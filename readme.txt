@@ -2,7 +2,7 @@ Tap Notes | INF 133 A5
 
 Authors
 Name: Samuel Choung
-Email: [Add your UCI email]
+Email: sychoung@uci.edu
 
 1. What framework did you use?
 Angular 21 with standalone components, Angular Router, and Angular Forms.
@@ -21,7 +21,7 @@ On the first visit, three fictional entries are labeled Sample entry.
 Click a beer name to edit or delete an entry.
 
 3. How long did it take?
-[Enter your actual total time in hours.]
+around 50 hours
 
 4. What online resources did you consult?
 Angular CLI scaffold: https://www.npmjs.com/package/@angular/cli
@@ -29,7 +29,7 @@ Display font: https://fonts.google.com/specimen/Bricolage+Grotesque
 Font license: https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque
 
 5. What classmates or other people did you consult?
-[Add who you consulted and what you discussed, or write None if accurate.]
+I asked my friends on the overall usability and appearance of the website. 
 
 6. How many assignment points do you believe you completed?
 Proposed self-assessment: 11/10 (includes one design bonus point).
