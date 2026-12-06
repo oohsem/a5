@@ -22,5 +22,6 @@ import { Tasting } from './journal';
   `,
 })
 export class TastingCard {
+  // Both pages pass one tasting into each card, so the display stays consistent.
   readonly tasting = input.required<Tasting>();
 }

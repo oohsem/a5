@@ -11,6 +11,7 @@
     <p>This tasting could not be found.</p>
     <a routerLink="/">Back to journal</a>
   } @else {
+    <!-- Both routes use this form. The edit route fills it in with the saved tasting. -->
     <form class="editor" #form="ngForm" (ngSubmit)="save(form)">
       <div class="form-grid">
         <label>Beer name <input name="name" required maxlength="80" [ngModel]="existing()?.name ?? ''" placeholder="e.g. Golden Hour"></label>

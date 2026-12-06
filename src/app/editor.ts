@@ -10,6 +10,7 @@ import { Journal, Tasting, styles, validRating, validTasting } from './journal';
 export class Editor {
   readonly journal = inject(Journal);
   private readonly router = inject(Router);
+  // A new tasting has no ID in the URL. An edit uses it to look up the saved entry.
   readonly id = inject(ActivatedRoute).snapshot.paramMap.get('id');
   readonly styles = styles;
   readonly existing = computed(() => this.journal.entries().find(entry => entry.id === this.id));
@@ -19,6 +20,7 @@ export class Editor {
   readonly confirming = signal(false);
   readonly cancelDelete = viewChild<ElementRef<HTMLButtonElement>>('cancelDelete');
   readonly deleteButton = viewChild<ElementRef<HTMLButtonElement>>('deleteButton');
+  // Use the local date for the date picker so UTC cannot shift it to a different day.
   readonly today = new Date(Date.now() - new Date().getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
 
   ngAfterViewInit() {
@@ -27,11 +29,13 @@ export class Editor {
 
   confirmDelete(confirming: boolean) {
     this.confirming.set(confirming);
+    // Wait for the confirmation controls to show or hide before moving focus.
     requestAnimationFrame(() => (confirming ? this.cancelDelete() : this.deleteButton())?.nativeElement.focus());
   }
 
   async save(form: NgForm) {
     if (this.busy()) return;
+    // Check the rating first so an invalid score gets a specific error message.
     const rating = form.value.rating;
     if (!validRating(rating)) {
       this.error.set('Enter a rating from 0 to 5 with up to one decimal place, such as 4.2.');
@@ -42,6 +46,7 @@ export class Editor {
       this.error.set(validationMessage);
       return;
     }
+    // Keep the original ID for an edit and generate one for a new tasting.
     const entry: Tasting = {
       id: this.id ?? crypto.randomUUID(),
       name: form.value.name.trim(),
@@ -65,6 +70,7 @@ export class Editor {
     await this.finish(() => this.journal.remove(id));
   }
 
+  // Share the save/delete feedback and return to the journal after the change is saved.
   private async finish(action: () => Promise<void>) {
     this.busy.set(true);
     this.error.set('');

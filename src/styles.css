@@ -4,6 +4,7 @@
   font-weight: 400 800;
   font-display: swap;
 }
+/* Keep the journal colors and heading font in one place. */
 :root {
   color-scheme: light;
   --paper: #f7f1e7;
@@ -49,6 +50,7 @@ main { min-height: 72vh; padding-block: 28px 64px; }
   border-radius: 24px;
   background: #f6e4c9;
 }
+/* Draw the notebook and coaster with CSS shapes. */
 .hero-art {
   position: relative;
   width: min(100%, 284px);
@@ -125,6 +127,7 @@ textarea { resize: vertical; }
 .brewery { margin-top: 5px; }
 .note { margin: 12px 0 3px; white-space: pre-wrap; }
 .tasting-card footer { margin-top: auto; padding-top: 14px; }
+/* Give each ranked tasting its own row with space for its rank. */
 .ranked { grid-template-columns: 1fr; max-width: 760px; }
 .ranked li { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 9px; align-items: start; }
 .rank { font: 800 1.2rem var(--display); color: var(--amber); padding: 13px 0; }
@@ -141,8 +144,10 @@ small { color: var(--muted); font-weight: 500; }
 .danger, .form-error { color: #8c291c; }
 .form-error { margin-top: 12px; }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 18px; font-size: .86rem; }
+/* Keep this text available to screen readers without drawing it on the page. */
 .sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip:focus { position: fixed; top: 8px; left: 8px; z-index: 2; }
+/* Reduce the number of card columns as the screen gets narrower. */
 @media (max-width: 760px) {
   .shell { width: calc(100% - 34px); }
   .cards:not(.ranked) { grid-template-columns: repeat(2, minmax(0, 1fr)); }

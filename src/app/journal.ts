@@ -2,6 +2,7 @@ import { Injectable, signal } from '@angular/core';
 
 export const styles = ['Lager', 'Pilsner', 'IPA', 'Pale Ale', 'Stout', 'Porter', 'Sour', 'Wheat', 'Other'] as const;
 
+// This is what one saved tasting looks like.
 export interface Tasting {
   id: string;
   name: string;
@@ -13,6 +14,7 @@ export interface Tasting {
   sample?: boolean;
 }
 
+// Give a new journal a few labeled examples so the pages have something to show.
 const examples: Tasting[] = [
   { id: 'sample-1', name: 'Golden Hour', brewery: 'Switchyard Brewing', style: 'Pilsner', rating: 4.5, date: '2026-11-22', notes: 'Crisp and bright with a little lemon zest. A clean, dry finish.', sample: true },
   { id: 'sample-2', name: 'Night Shift', brewery: 'Hollow Oak Brewing', style: 'Stout', rating: 4, date: '2026-11-17', notes: 'Roasted coffee up front and a soft dark chocolate finish.', sample: true },
@@ -20,9 +22,11 @@ const examples: Tasting[] = [
 ];
 
 export function validRating(value: unknown): value is number {
+  // A rating in tenths becomes a whole number when multiplied by 10.
   return typeof value === 'number' && value >= 0 && value <= 5 && Number.isInteger(value * 10);
 }
 
+// Use the same record checks for form entries and imported backups.
 export function validTasting(value: unknown): value is Tasting {
   if (!value || typeof value !== 'object') return false;
   const entry = value as Partial<Tasting>;
@@ -42,6 +46,7 @@ export class Journal {
   readonly entries = signal<Tasting[]>([]);
   readonly ready = signal(false);
   readonly error = signal('');
+  // Open the browser database once. Create the store and add examples on the first open.
   private readonly database = new Promise<IDBDatabase>((resolve, reject) => {
     const request = indexedDB.open('tap-notes', 1);
     request.onupgradeneeded = () => {
@@ -59,6 +64,7 @@ export class Journal {
     });
   }
 
+  // Load the saved records into the signal that the pages read from.
   private async refresh() {
     const db = await this.database;
     this.entries.set(await new Promise<Tasting[]>((resolve, reject) => {
@@ -68,6 +74,7 @@ export class Journal {
     }));
   }
 
+  // Wait for the whole write to finish before refreshing what the user sees.
   private async write(change: (store: IDBObjectStore) => void) {
     const db = await this.database;
     await new Promise<void>((resolve, reject) => {
@@ -79,6 +86,7 @@ export class Journal {
     await this.refresh();
   }
 
+  // IndexedDB put adds a new ID or replaces the entry with an existing ID.
   save(entry: Tasting) {
     return this.write(store => store.put(entry));
   }
@@ -87,6 +95,7 @@ export class Journal {
     return this.write(store => store.delete(id));
   }
 
+  // Only add missing IDs from a backup so it cannot overwrite current entries.
   merge(entries: Tasting[]) {
     return this.write(store => {
       for (const entry of entries) {

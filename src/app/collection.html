@@ -5,6 +5,7 @@
     <p>Your highest-rated tastings, with the most recent first when scores tie.</p>
   </section>
 } @else {
+  <!-- The cover and summary only appear on the journal home page. -->
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow">Your tasting journal</p>
@@ -55,6 +56,7 @@
         </select></label>
       }
     </div>
+    <!-- Announce the new result count without moving focus away from the filters. -->
     <p class="result-count" role="status">{{ results().length }} {{ results().length === 1 ? 'tasting' : 'tastings' }}</p>
     @if (results().length) {
       <ol [class]="ranked ? 'cards ranked' : 'cards'" aria-label="Tastings">
