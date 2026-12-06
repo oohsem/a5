@@ -27,10 +27,6 @@ Click a beer name to edit or delete an entry.
 Angular CLI scaffold: https://www.npmjs.com/package/@angular/cli
 Display font: https://fonts.google.com/specimen/Bricolage+Grotesque
 Font license: https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque
-ChatGPT/Codex was used for ideation, implementation, and verification.
-Example prompt: "can you help me build this entire project. i need some
-ideas as well i was thikingt some more personal like a beer ranking
-app/website or something fun along those lines"
 
 5. What classmates or other people did you consult?
 [Add who you consulted and what you discussed, or write None if accurate.]
