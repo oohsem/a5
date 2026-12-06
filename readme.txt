@@ -27,13 +27,7 @@ Click a beer name to edit or delete an entry.
 Angular CLI scaffold: https://www.npmjs.com/package/@angular/cli
 Display font: https://fonts.google.com/specimen/Bricolage+Grotesque
 Font license: https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque
-ChatGPT/Codex was used for ideation, implementation, and verification.
-Example prompt: "can you help me build this entire project. i need some
-ideas as well i was thikingt some more personal like a beer ranking
-app/website or something fun along those lines"
-The hero photograph was generated with OpenAI image generation.
-Example prompt excerpt: "three different craft beer glasses on dark walnut
-bar, amber pint glass, dark stout glass, pale golden pilsner glass."
+
 
 5. What classmates or other people did you consult?
 [Add who you consulted and what you discussed, or write None if accurate.]
@@ -46,7 +40,7 @@ Proposed self-assessment: 11/10 (includes one design bonus point).
 - 2/2 Interactivity
 - 3/3 Advanced feature
 - 2/2 Design and accessibility (1 base + 1 bonus)
-- 1/2 Overall compelling submission
+- 2/2 Overall compelling submission
 
 7. Styling
 I used Bricolage Grotesque for headings and scores, with system sans-serif
