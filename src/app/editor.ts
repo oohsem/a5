@@ -1,7 +1,7 @@
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { Journal, Tasting, styles, validTasting } from './journal';
+import { Journal, Tasting, styles, validRating, validTasting } from './journal';
 
 @Component({
   imports: [FormsModule, RouterLink],
@@ -12,7 +12,6 @@ export class Editor {
   private readonly router = inject(Router);
   readonly id = inject(ActivatedRoute).snapshot.paramMap.get('id');
   readonly styles = styles;
-  readonly ratings = Array.from({ length: 10 }, (_, index) => (index + 1) / 2);
   readonly existing = computed(() => this.journal.entries().find(entry => entry.id === this.id));
   readonly heading = viewChild.required<ElementRef<HTMLHeadingElement>>('heading');
   readonly busy = signal(false);
@@ -33,7 +32,12 @@ export class Editor {
 
   async save(form: NgForm) {
     if (this.busy()) return;
-    const validationMessage = 'Enter a beer name, brewery, style, rating, and a valid tasting date no later than today.';
+    const rating = form.value.rating;
+    if (!validRating(rating)) {
+      this.error.set('Enter a rating from 0 to 5 with up to one decimal place, such as 4.2.');
+      return;
+    }
+    const validationMessage = 'Enter a beer name, brewery, style, and a valid tasting date no later than today.';
     if (form.invalid) {
       this.error.set(validationMessage);
       return;
@@ -43,7 +47,7 @@ export class Editor {
       name: form.value.name.trim(),
       brewery: form.value.brewery.trim(),
       style: form.value.style,
-      rating: form.value.rating,
+      rating,
       date: form.value.date,
       notes: form.value.notes.trim(),
       sample: this.existing()?.sample ?? false,

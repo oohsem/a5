@@ -19,6 +19,10 @@ const examples: Tasting[] = [
   { id: 'sample-3', name: 'Citrus Relay', brewery: 'Daymark Brewing', style: 'IPA', rating: 3.5, date: '2026-11-09', notes: 'Grapefruit peel, pine, and a lingering bitterness.', sample: true },
 ];
 
+export function validRating(value: unknown): value is number {
+  return typeof value === 'number' && value >= 0 && value <= 5 && Number.isInteger(value * 10);
+}
+
 export function validTasting(value: unknown): value is Tasting {
   if (!value || typeof value !== 'object') return false;
   const entry = value as Partial<Tasting>;
@@ -26,7 +30,7 @@ export function validTasting(value: unknown): value is Tasting {
     && typeof entry.name === 'string' && entry.name.trim().length > 0 && entry.name.length <= 80
     && typeof entry.brewery === 'string' && entry.brewery.trim().length > 0 && entry.brewery.length <= 80
     && styles.some(style => style === entry.style)
-    && typeof entry.rating === 'number' && entry.rating >= 0.5 && entry.rating <= 5 && Number.isInteger(entry.rating * 2)
+    && validRating(entry.rating)
     && typeof entry.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(entry.date)
     && !Number.isNaN(Date.parse(entry.date)) && new Date(entry.date).toISOString().slice(0, 10) === entry.date
     && typeof entry.notes === 'string' && entry.notes.length <= 500

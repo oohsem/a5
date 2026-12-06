@@ -21,18 +21,11 @@
         </select></label>
         <label>Tasting date <input name="date" type="date" required [max]="today" [ngModel]="existing()?.date ?? today"></label>
       </div>
-      <fieldset>
-        <legend>Rating out of 5</legend>
-        <p id="rating-help">Choose a score in half-point steps. Use arrow keys to change the selected rating.</p>
-        <div class="rating-options">
-          @for (rating of ratings; track rating) {
-            <label>
-              <input type="radio" name="rating" required [ngModel]="existing()?.rating ?? null" [value]="rating" aria-describedby="rating-help">
-              <span>{{ rating }}</span>
-            </label>
-          }
-        </div>
-      </fieldset>
+      <label class="rating-field">Rating out of 5
+        <input name="rating" type="number" inputmode="decimal" min="0" max="5" step="0.1" required
+          [ngModel]="existing()?.rating ?? null" aria-describedby="rating-help" placeholder="e.g. 4.2">
+        <small id="rating-help">Enter 0 to 5, with up to one decimal place.</small>
+      </label>
       <label>Tasting notes <small>Optional · 500 characters</small>
         <textarea name="notes" maxlength="500" rows="4" [ngModel]="existing()?.notes ?? ''" placeholder="What did you notice about the aroma, taste, or finish?"></textarea>
       </label>

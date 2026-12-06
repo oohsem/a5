@@ -27,7 +27,10 @@ Click a beer name to edit or delete an entry.
 Angular CLI scaffold: https://www.npmjs.com/package/@angular/cli
 Display font: https://fonts.google.com/specimen/Bricolage+Grotesque
 Font license: https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque
-
+ChatGPT/Codex was used for ideation, implementation, and verification.
+Example prompt: "can you help me build this entire project. i need some
+ideas as well i was thikingt some more personal like a beer ranking
+app/website or something fun along those lines"
 
 5. What classmates or other people did you consult?
 [Add who you consulted and what you discussed, or write None if accurate.]
@@ -45,7 +48,8 @@ Proposed self-assessment: 11/10 (includes one design bonus point).
 7. Styling
 I used Bricolage Grotesque for headings and scores, with system sans-serif
 for longer text. The warm cream, espresso, and amber palette reflects
-the tasting journal theme. Rounded borders and consistent padding tie
+the tasting journal theme. The cover uses CSS shapes to depict a paper
+notebook and a coaster. Rounded borders and consistent padding tie
 together the cards, form controls, buttons, and summary panels.
 
 8. Reusable components
@@ -60,7 +64,7 @@ ranks entries by rating, breaking ties by tasting date and name. Log a
 tasting opens a dedicated form. Each saved tasting links to an edit page.
 
 10. Interactivity
-Users can log a tasting, choose a half-point score, edit or delete an
+Users can log a tasting, type a score from 0 to 5 in tenths, edit or delete an
 entry, and search by beer, brewery, style, or tasting note. They can
 combine search with a style filter. The journal can sort by most recent
 or highest rated, while the leaderboard always sorts by rating.
@@ -79,13 +83,13 @@ gives users a portable copy if they move to another browser.
 Responsive design matters because someone might log a tasting on their
 phone and review rankings later on a laptop. The journal changes from
 three columns to two and then one, and the entry form stacks on phones.
-The rating buttons wrap to two rows and main controls have at least
-44 pixels of height for touch use.
+The rating field requests a decimal keyboard on mobile, and main
+controls have at least 44 pixels of height for touch use.
 
 Keyboard and screen-reader access matter because rating and finding a
-tasting are the two primary actions. The rating selector uses native
-radio inputs in a named group and supports arrow keys, with a visible
-focus indicator around the focused rating. Navigation moves focus to
+tasting are the two primary actions. The rating field has a visible
+label, screen-reader instructions, keyboard focus styling, and feedback
+for values outside the permitted range or precision. Navigation moves focus to
 the destination heading, the skip link bypasses the header, and a status
 region announces changes to the number of matching tastings without
 pulling focus away from the search input.
