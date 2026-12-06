@@ -63,8 +63,7 @@ export class Collection {
     if (!file) return;
     this.busy.set(true);
     try {
-      // Check the file size, version, and every record before writing anything to storage.
-      if (file.size > 5_000_000) throw new Error('Oversized backup');
+      // Check the version and every record before writing anything to storage.
       const data = JSON.parse(await file.text());
       if (data?.version !== 1 || !Array.isArray(data.tastings) || !data.tastings.every(validTasting)) {
         throw new Error('Invalid backup');
@@ -76,7 +75,7 @@ export class Collection {
         this.message.set('The backup could not be saved. Check your browser storage and try again.');
       }
     } catch {
-      this.message.set('Choose a valid Tap Notes JSON backup under 5 MB.');
+      this.message.set('Choose a valid Tap Notes JSON backup.');
     } finally {
       this.busy.set(false);
     }

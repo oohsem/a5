@@ -139,6 +139,18 @@ textarea { resize: vertical; }
 .rating-field { margin-block: 22px; }
 .rating-field input { max-width: 180px; }
 small { color: var(--muted); font-weight: 500; }
+.photo-field { display: grid; gap: 6px; margin-top: 22px; }
+.photo-field label { display: flex; align-items: baseline; gap: 8px; }
+.photo-preview { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-top: 8px; }
+.photo-preview img, .tasting-photo {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  object-fit: contain;
+}
+.photo-preview img { width: min(180px, 100%); height: 120px; }
+.tasting-photo { width: 100%; height: 160px; margin-top: 12px; }
 .form-actions, .delete-confirm { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
 .delete-confirm p { flex-basis: 100%; }
 .danger, .form-error { color: #8c291c; }

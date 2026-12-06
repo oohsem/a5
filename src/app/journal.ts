@@ -1,4 +1,5 @@
 import { Injectable, signal } from '@angular/core';
+import { validPhoto } from './photo';
 
 export const styles = ['Lager', 'Pilsner', 'IPA', 'Pale Ale', 'Stout', 'Porter', 'Sour', 'Wheat', 'Other'] as const;
 
@@ -11,6 +12,7 @@ export interface Tasting {
   rating: number;
   date: string;
   notes: string;
+  photo?: string;
   sample?: boolean;
 }
 
@@ -38,6 +40,7 @@ export function validTasting(value: unknown): value is Tasting {
     && typeof entry.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(entry.date)
     && !Number.isNaN(Date.parse(entry.date)) && new Date(entry.date).toISOString().slice(0, 10) === entry.date
     && typeof entry.notes === 'string' && entry.notes.length <= 500
+    && (entry.photo === undefined || validPhoto(entry.photo))
     && (entry.sample === undefined || typeof entry.sample === 'boolean');
 }
 

@@ -2,6 +2,7 @@ import { Component, ElementRef, computed, inject, signal, viewChild } from '@ang
 import { FormsModule, NgForm } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Journal, Tasting, styles, validRating, validTasting } from './journal';
+import { photoTypes, preparePhoto } from './photo';
 
 @Component({
   imports: [FormsModule, RouterLink],
@@ -14,6 +15,15 @@ export class Editor {
   readonly id = inject(ActivatedRoute).snapshot.paramMap.get('id');
   readonly styles = styles;
   readonly existing = computed(() => this.journal.entries().find(entry => entry.id === this.id));
+  // Undefined keeps the stored photo, and null means the user removed it.
+  private readonly photoChange = signal<string | null | undefined>(undefined);
+  readonly photo = computed(() => {
+    const change = this.photoChange();
+    return change === undefined ? this.existing()?.photo : change;
+  });
+  readonly photoTypes = photoTypes;
+  readonly preparingPhoto = signal(false);
+  readonly photoError = signal('');
   readonly heading = viewChild.required<ElementRef<HTMLHeadingElement>>('heading');
   readonly busy = signal(false);
   readonly error = signal('');
@@ -33,8 +43,30 @@ export class Editor {
     requestAnimationFrame(() => (confirming ? this.cancelDelete() : this.deleteButton())?.nativeElement.focus());
   }
 
+  async choosePhoto(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file || this.preparingPhoto() || this.busy()) return;
+
+    this.preparingPhoto.set(true);
+    this.photoError.set('');
+    try {
+      this.photoChange.set(await preparePhoto(file));
+    } catch {
+      this.photoError.set('Could not use that photo. Choose a JPEG, PNG, or WebP file up to 15 MB.');
+    } finally {
+      this.preparingPhoto.set(false);
+    }
+  }
+
+  removePhoto() {
+    this.photoChange.set(null);
+    this.photoError.set('');
+  }
+
   async save(form: NgForm) {
-    if (this.busy()) return;
+    if (this.busy() || this.preparingPhoto()) return;
     // Check the rating first so an invalid score gets a specific error message.
     const rating = form.value.rating;
     if (!validRating(rating)) {
@@ -55,6 +87,7 @@ export class Editor {
       rating,
       date: form.value.date,
       notes: form.value.notes.trim(),
+      photo: this.photo() ?? undefined,
       sample: this.existing()?.sample ?? false,
     };
     if (!validTasting(entry) || entry.date > this.today) {

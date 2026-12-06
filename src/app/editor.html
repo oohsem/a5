@@ -30,9 +30,23 @@
       <label>Tasting notes <small>Optional · 500 characters</small>
         <textarea name="notes" maxlength="500" rows="4" [ngModel]="existing()?.notes ?? ''" placeholder="What did you notice about the aroma, taste, or finish?"></textarea>
       </label>
+      <div class="photo-field">
+        <label for="beer-photo">Beer photo <small>Optional</small></label>
+        <input id="beer-photo" type="file" [accept]="photoTypes" aria-describedby="photo-help"
+          [disabled]="busy() || preparingPhoto()" (change)="choosePhoto($event)">
+        <small id="photo-help">JPEG, PNG, or WebP up to 15 MB.</small>
+        @if (preparingPhoto()) { <p role="status">Preparing photo…</p> }
+        @if (photoError()) { <p class="form-error" role="alert">{{ photoError() }}</p> }
+        @if (photo(); as preview) {
+          <div class="photo-preview">
+            <img [src]="preview" alt="Beer photo preview">
+            <button type="button" [disabled]="busy() || preparingPhoto()" (click)="removePhoto()">Remove photo</button>
+          </div>
+        }
+      </div>
       @if (error()) { <p class="form-error" role="alert">{{ error() }}</p> }
       <div class="form-actions">
-        <button class="primary" type="submit" [disabled]="busy()">Save tasting</button>
+        <button class="primary" type="submit" [disabled]="busy() || preparingPhoto()">Save tasting</button>
         <a class="button" routerLink="/">Cancel</a>
         @if (id) {
           <button #deleteButton class="danger" type="button" [disabled]="busy()" (click)="confirmDelete(true)">Delete tasting</button>

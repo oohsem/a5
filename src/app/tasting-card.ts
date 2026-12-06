@@ -14,6 +14,9 @@ import { Tasting } from './journal';
       </div>
       <h3><a [routerLink]="['/edit', tasting().id]">{{ tasting().name }}</a></h3>
       <p class="brewery">{{ tasting().brewery }}</p>
+      @if (tasting().photo; as photo) {
+        <img class="tasting-photo" [src]="photo" [alt]="'Photo of ' + tasting().name" loading="lazy" decoding="async">
+      }
       @if (tasting().notes) { <p class="note">{{ tasting().notes }}</p> }
       <footer><time [attr.datetime]="tasting().date">{{ tasting().date | date:'MMM d, y':'UTC' }}</time>
         @if (tasting().sample) { <span>Sample entry</span> }
